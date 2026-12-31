@@ -105,11 +105,14 @@ is. -/
 def Holds (v : Atom → Four) (Γ Δ : Multiset (Formula Atom)) : Prop :=
   (∀ φ ∈ Γ, (φ.eval v).toldTrue) → ∃ ψ ∈ Δ, (ψ.eval v).toldTrue
 
+/-- One of the formulas in `Δ` follows from `Γ` iff the sequent holds under every admitted
+valuation. -/
 theorem entailsSome_iff_holds {Γ Δ : Multiset (Formula Atom)} :
     L.EntailsSome {φ | φ ∈ Γ} {φ | φ ∈ Δ} ↔ ∀ v, L.Admits v → Holds v Γ Δ := Iff.rfl
 
 /-! ### Soundness -/
 
+/-- Soundness: a derivable sequent holds under every admitted valuation. -/
 theorem Derivable.holds {Γ Δ : Multiset (Formula Atom)} (h : L.Derivable Γ Δ) {v : Atom → Four}
     (hv : L.Admits v) : Holds v Γ Δ := by
   have hv₁ (hL) (φ : Formula Atom) : φ.eval v ≠ b := hv.eval.1 hL φ

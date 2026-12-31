@@ -206,9 +206,11 @@ def Valid (φ : Formula Atom) : Prop :=
 
 variable {L} {Γ Δ : Set (Formula Atom)} {φ ψ : Formula Atom}
 
+/-- With one formula on the right, multiple-conclusion consequence is ordinary consequence. -/
 theorem entailsSome_singleton : L.EntailsSome Γ {φ} ↔ L.Entails Γ φ := by
   simp [EntailsSome, Entails]
 
+/-- What follows from no premises is what is valid. -/
 theorem entails_empty : L.Entails ∅ φ ↔ L.Valid φ := by
   simp [Entails, Valid]
 
@@ -227,15 +229,20 @@ theorem Entails.trans (hΔ : ∀ ψ ∈ Δ, L.Entails Γ ψ) (h : L.Entails Δ �
 theorem Entails.mono (h : L.Entails Γ φ) (hΓ : Γ ⊆ Δ) : L.Entails Δ φ :=
   h.trans fun _ hψ => .of_mem (hΓ hψ)
 
+/-- FDE admits every valuation. -/
 theorem admits_fde (v : Atom → Four) : FDE.Admits v := by simp [Admits, FDE]
 
+/-- LP admits the valuations without gaps. -/
 theorem admits_lp {v : Atom → Four} : LP.Admits v ↔ ∀ a, v a ≠ n := by simp [Admits, LP]
 
+/-- K3 admits the valuations without gluts. -/
 theorem admits_k3 {v : Atom → Four} : K3.Admits v ↔ ∀ a, v a ≠ b := by simp [Admits, K3]
 
+/-- Classical logic admits the valuations without gluts and gaps. -/
 theorem admits_cl {v : Atom → Four} : CL.Admits v ↔ (∀ a, v a ≠ b) ∧ ∀ a, v a ≠ n := by
   simp [Admits, CL]
 
+/-- RMfde admits the valuations that have no gluts or no gaps. -/
 theorem admits_rmfde {v : Atom → Four} : RMfde.Admits v ↔ K3.Admits v ∨ LP.Admits v := by
   simp [Admits, RMfde, K3, LP]
 
@@ -283,6 +290,7 @@ theorem Admits.eval {v : Atom → Four} (h : L.Admits v) :
 /-- The system in which gluts and gaps have changed places. -/
 def dual (L : System) : System := ⟨L.gaps, L.gluts, L.mixed⟩
 
+/-- Conflation turns a valuation of a system into a valuation of the dual system. -/
 theorem admits_conflation {v : Atom → Four} (h : L.Admits v) :
     L.dual.Admits fun a => (v a).conflation := by
   have h₁ : ∀ x : Four, x ≠ n → x.conflation ≠ b := by decide
