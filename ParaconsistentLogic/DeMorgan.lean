@@ -98,6 +98,8 @@ instance : Fintype Four := ⟨{t, f, b, n}, by rintro ⟨_ | _, _ | _⟩ <;> dec
 `y` is. So `f` is least, `t` is greatest, and `b` and `n` are incomparable. -/
 instance : LE Four := ⟨fun x y => (x.toldTrue → y.toldTrue) ∧ (y.toldFalse → x.toldFalse)⟩
 
+/-- In the order of truth `x` lies below `y` iff `y` is told true whenever `x` is, and `x` is told
+false whenever `y` is. -/
 theorem le_def {x y : Four} :
     x ≤ y ↔ (x.toldTrue → y.toldTrue) ∧ (y.toldFalse → x.toldFalse) := Iff.rfl
 

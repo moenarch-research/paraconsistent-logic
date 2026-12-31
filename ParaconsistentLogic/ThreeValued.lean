@@ -55,6 +55,8 @@ def Four.ofThreeGap : Fin 3 → Four := ![f, n, t]
 /-- The three values as four values, with a glut in the middle. -/
 def Four.ofThreeGlut : Fin 3 → Four := ![f, b, t]
 
+/-- With the middle value read as a gap, the three-valued tables give the same values as the
+four-valued ones. -/
 theorem eval_ofThreeGap (v : Atom → Fin 3) (φ : Formula Atom) :
     φ.eval (fun a => ofThreeGap (v a)) = ofThreeGap (φ.evalThree v) := by
   have op : ∀ x y, (ofThreeGap x)ᶜ = ofThreeGap x.rev ∧
@@ -66,6 +68,8 @@ theorem eval_ofThreeGap (v : Atom → Fin 3) (φ : Formula Atom) :
   | conj _ _ ih₁ ih₂ => simp only [Formula.eval, evalThree, ih₁, ih₂, (op _ _).2.1]
   | disj _ _ ih₁ ih₂ => simp only [Formula.eval, evalThree, ih₁, ih₂, (op _ _).2.2]
 
+/-- With the middle value read as a glut, the three-valued tables give the same values as the
+four-valued ones. -/
 theorem eval_ofThreeGlut (v : Atom → Fin 3) (φ : Formula Atom) :
     φ.eval (fun a => ofThreeGlut (v a)) = ofThreeGlut (φ.evalThree v) := by
   have op : ∀ x y, (ofThreeGlut x)ᶜ = ofThreeGlut x.rev ∧
@@ -79,6 +83,7 @@ theorem eval_ofThreeGlut (v : Atom → Fin 3) (φ : Formula Atom) :
 
 namespace System
 
+/-- The valuations of K3 are the three-valued ones with the middle value read as a gap. -/
 theorem admits_k3_iff_three {v : Atom → Four} :
     K3.Admits v ↔ ∃ w : Atom → Fin 3, v = fun a => ofThreeGap (w a) := by
   have h : ∀ x, x ≠ b → ∃ y, ofThreeGap y = x := by decide
@@ -90,6 +95,7 @@ theorem admits_k3_iff_three {v : Atom → Four} :
   · rintro ⟨w, rfl⟩ a
     exact (by decide : ∀ y, ofThreeGap y ≠ b) _
 
+/-- The valuations of LP are the three-valued ones with the middle value read as a glut. -/
 theorem admits_lp_iff_three {v : Atom → Four} :
     LP.Admits v ↔ ∃ w : Atom → Fin 3, v = fun a => ofThreeGlut (w a) := by
   have h : ∀ x, x ≠ n → ∃ y, ofThreeGlut y = x := by decide

@@ -88,10 +88,12 @@ theorem entails_explosion (hL : L.gluts = false) (φ ψ : Formula Atom) :
   have h₂ := h (∼φ) (by simp)
   exact absurd (Four.ext h₁ h₂) (hv.eval.1 hL φ)
 
+/-- Modus ponens for the material implication holds in every system without gluts. -/
 theorem entails_modusPonens (hL : L.gluts = false) (φ ψ : Formula Atom) :
     L.Entails {φ, φ ⇒ ψ} ψ := fun v hv h =>
   modusPonens_of_ne_glut (hv.eval.1 hL φ) (h φ (by simp)) (h (φ ⇒ ψ) (by simp))
 
+/-- Disjunctive syllogism holds in every system without gluts. -/
 theorem entails_disjunctiveSyllogism (hL : L.gluts = false) (φ ψ : Formula Atom) :
     L.Entails {φ ⋎ ψ, ∼φ} ψ := fun v hv h =>
   disjunctiveSyllogism_of_ne_glut (hv.eval.1 hL φ) (h (φ ⋎ ψ) (by simp)) (h (∼φ) (by simp))
@@ -200,6 +202,7 @@ theorem not_valid (hL : L.gaps = true) (φ : Formula Atom) : ¬ L.Valid φ := fu
   have := h (fun _ => n) ⟨fun _ _ => by simp, by simp [hL], fun _ => .inl fun _ => by simp⟩
   simp [eval_gap] at this
 
+/-- FDE has no valid formulas. -/
 theorem not_fde_valid (φ : Formula Atom) : ¬ FDE.Valid φ := not_valid rfl φ
 
 /-- In a system with gluts every set of formulas is satisfiable. -/
