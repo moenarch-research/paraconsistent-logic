@@ -4,6 +4,8 @@
 
 Logics in which a contradiction does not entail everything: Priest’s logic of paradox LP and the first-degree entailment FDE of Belnap and Dunn, in Lean 4 on top of Mathlib.
 
+**[Tour with examples](https://moenarch-research.github.io/paraconsistent-logic/)** · [all definitions and theorems](https://moenarch-research.github.io/paraconsistent-logic/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -43,6 +45,13 @@ The language is propositional, with negation, conjunction and disjunction. The c
 FDE is sometimes called the common part of K₃ and LP. This is not correct for the consequence relations: `p ⋏ ∼p` entails `q ⋎ ∼q` in both logics and not in FDE. A. P. Hazen and F. J. Pelletier point this out. The library proves it, and it treats the common part as a system of its own, `RMfde`. The name refers to the first-degree fragment of R-mingle. That the two agree is known from the literature and not proved here.
 
 Completeness is proved by way of countermodels. Cut is shown to be admissible through completeness, not by a syntactic cut elimination.
+
+## Related work
+
+* [linglib](https://github.com/linglib-community/linglib), a library for linguistics, has the consequence relations of LP and K₃ from one three-valued evaluation, their duality, the failure of explosion in LP, consequence with different standards for premises and conclusions, and bilattices. It has no first-degree entailment and no calculus for these logics.
+* [formal-papers](https://github.com/google-deepmind/formal-papers), a large collection of formalised papers, has da Costa’s logic Cω, which has an implication of its own, with completeness for Fidel structures. It also has Belnap’s four values with both orders and additional connectives, and in a companion repository first-degree entailment with the equivalence of Belnap’s semantics and the one with Routley’s star. This library has no logic of da Costa’s kind and no Routley star. It has a calculus and compares five systems.
+* [cslib-frontier](https://github.com/cslib-community/cslib-frontier) treats a logic with many truth values between true and false, of which LP’s three values are a special case, and shows that it is not explosive.
+* [tollens](https://github.com/marcodelpin/tollens), a collection of formalised philosophical arguments, defines LP by its tables and shows that explosion and disjunctive syllogism fail.
 
 ## Checks
 
